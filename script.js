@@ -131,6 +131,7 @@ function setForm(){
         </form>
     `
     setSubmitBtn();
+    setValidation();
 }
 
 // イベントリスナー系
@@ -153,3 +154,16 @@ function setSubmitBtn(){
 }
 
 newBookBtn.addEventListener("click", setForm);
+
+
+function setValidation() {
+    const authorInput = document.getElementById("author");
+    authorInput.addEventListener("input", (event) => {
+        console.log(authorInput)
+        if(authorInput.validity.valueMissing) {   
+            authorInput.setCustomValidity("The author name must be filled!");
+        }else {
+            authorInput.setCustomValidity("");
+        }
+    })
+}
